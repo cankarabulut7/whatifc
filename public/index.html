@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WhatIf FC — Haftaya Göre Puan Durumu</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0d0d0d; color:#eaeaea; }
+    header, main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .card { background:#141414; border:1px solid #2a2a2a; border-radius:12px; padding:12px; }
+    .grid { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+    @media (max-width: 900px){ .grid { grid-template-columns: 1fr; } }
+    button, select, input { background:#1f1f1f; color:#fff; border:1px solid #333; border-radius:10px; padding:8px 10px; }
+    button.primary { background:#e6e6e6; color:#000; border-color:#e6e6e6; }
+    button.ghost { background:transparent; border-color:#444; }
+    table { width:100%; border-collapse: collapse; font-size:14px; }
+    th, td { padding:8px; border-top:1px solid #2a2a2a; text-align:center; }
+    th { color:#a3a3a3; background:#0d0d0d; position:sticky; top:0; }
+    .muted { color:#a3a3a3; font-size:13px; }
+    .fx-row { display:grid; grid-template-columns: 180px 1fr auto; gap:8px; align-items:center; padding:8px; border:1px solid #2a2a2a; border-radius:10px; background:#0f0f0f; }
+    .seg { display:inline-flex; gap:6px; }
+    .seg button { min-width:40px; }
+    .badges { display:flex; gap:6px; align-items:center; }
+    .badge { font-size:12px; padding:2px 6px; border-radius:8px; border:1px solid #2a2a2a; background:#121212; color:#ddd; }
+    .badge-ft { border-color:#2e7d32; color:#b9ffbf; }     /* FT skoru */
+    .badge-sim { border-color:#1976d2; color:#cfe9ff; }    /* Senaryo skoru */
+    .score-wrap { display:inline-flex; gap:6px; align-items:center; }
+    .score { width:42px; text-align:center; background:#1f1f1f; color:#fff; border:1px solid #333; border-radius:8px; padding:4px 6px; }
+    .score-inline { display:inline-flex; gap:6px; align-items:center; }
+    .score-inline .score { width:44px; text-align:center; background:#1f1f1f; color:#fff; border:1px solid #333; border-radius:8px; padding:4px 6px; }
+</style>
+
+</style>
+
+</style>
+
+  </style>
+</head>
+<body>
+  <header class="row">
+    <h1 style="margin-right:auto">⚽ WhatIf FC — Haftaya Göre Puan Durumu</h1>
+
+    <div class="row">
+      <label>Ligler 
+        <select id="league" style="min-width:220px">
+          <optgroup label="Avrupa - Büyük Ligler">
+            <option value="PL" selected>Premier League (İngiltere)</option>
+            <option value="PD">La Liga (İspanya)</option>
+            <option value="BL1">Bundesliga (Almanya)</option>
+            <option value="SA">Serie A (İtalya)</option>
+            <option value="FL1">Ligue 1 (Fransa)</option>
+            <option value="DED">Eredivisie (Hollanda)</option>
+            <option value="PPL">Primeira Liga (Portekiz)</option>
+          </optgroup>
+          <optgroup label="UEFA Turnuvaları (fikstür ağırlıklı)">
+            <option value="CL">Champions League</option>
+            <option value="EL">Europa League</option>
+          </optgroup>
+        </select>
+      </label>
+
+    <label>Sezonlar 
+        <input id="season" value="2025" style="width:80px" />
+      </label>
+
+      <button id="load" class="primary">Getir</button>
+    </div>
+    <div id="status" class="muted"></div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="fxTitle">Hafta Fikstürü</h2>
+        <div class="row" id="roundPicker" style="display:none">
+          <select id="roundsSelect"></select>
+          <button id="clearWeek" class="ghost">Bu haftanın senaryosunu temizle</button>
+          <div class="muted" style="margin-bottom:15px">
+            Senaryo modu: Bu haftadaki her maç için <strong>1 / X / 2</strong> seç. Seçim yapmazsan gerçek skor baz alınır.
+          </div>
+        </div>
+      </div>
+      <div id="fixtures"></div>
+    </section>
+
+    <aside class="card">
+      <h2 id="tblTitle">Puan Durumu</h2>
+      <div class="muted">Sıralama: Puan → AV → AG</div>
+      <div style="max-height:60vh; overflow:auto; margin-top:8px">
+        <table id="table">
+          <thead><tr>
+            <th>#</th><th style="text-align:left">Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AG</th><th>YG</th><th>AV</th><th>P</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
